@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geneaSOBA: busca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Lato', sans-serif; color: #222; line-height: 1.4; background: #fff; }
+  a { color: #006b78; }
+  .espera { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .roda { width: 34px; height: 34px; border: 4px solid #e0e0e0; border-top-color: #1a73e8; border-radius: 50%; animation: gira .9s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .espera button { font: inherit; padding: 8px 18px; border: 0; border-radius: 999px; background: #1a73e8; color: #fff; cursor: pointer; }
+
+  /* página limpa (igual à do Google Sites) */
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .titulo { font-size: 22px; margin: 0 0 18px; color: #333; font-weight: 400; }
+  .pesquisa { display: flex; gap: 8px; }
+  #termo { flex: 1; min-width: 0; height: 46px; padding: 0 18px; border: 1px solid #dadce0; border-radius: 999px; font-size: 17px; outline: none; box-shadow: 0 2px 8px rgba(0,0,0,0.35); font-family: inherit; }
+  .botao-buscar { height: 46px; padding: 0 28px; background: #1a73e8; color: #fff; border: none; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 17px; font-family: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+  .atalhos { margin: 6px 0 0 18px; color: #5f6368; font-size: 15px; }
+  .atalhos a { font-weight: 700; }
+  .atalhos .n { color: #9aa0a6; }
+  .meio { display: flex; gap: 22px; margin-top: 14px; align-items: flex-start; }
+  .meio > div { flex: 1; }
+  .doacao { background: #fff4e5; border-left: 4px solid #e8710a; border-radius: 8px; padding: 11px 14px; }
+  .doacao h3 { margin: 0 0 3px; font-size: 17px; color: #b35300; }
+  .doacao p { margin: 0; font-size: 15px; }
+  .pix { margin-top: 6px !important; }
+  .lado p { margin: 0 0 9px; font-size: 14px; }
+  @media (max-width: 560px) {
+    .wrap { padding: 16px 12px; }
+    .titulo { font-size: 19px; margin-bottom: 12px; }
+    #termo, .botao-buscar { height: 42px; font-size: 16px; }
+    .botao-buscar { padding: 0 16px; }
+    .atalhos { margin-left: 10px; font-size: 14px; }
+    .meio { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="limpa">
+  <h1 class="titulo">&#128220;&#129516; <a href="https://geneasoba.github.io/">geneaSOBA</a></h1>
+  <form id="form-busca" action="https://geneasoba.github.io/" method="get">
+    <div class="pesquisa">
+      <input type="text" id="termo" name="q" placeholder="Pesquisar nome, data ou local..." autofocus>
+      <button type="submit" class="botao-buscar">Buscar</button>
+    </div>
+    <div class="atalhos">ver também: <a href="https://geneasoba.github.io/galeria.html">lápides</a> · <a href="https://geneasoba.github.io/galeria.html?g=vilas">vilas</a> · <a href="https://geneasoba.github.io/galeria.html?g=notas">notas</a> · <a href="https://geneasoba.github.io/galeria.html?g=inventarios">inventários</a> · <a href="https://geneasoba.github.io/galeria.html?g=outros">outros</a> · <a href="https://geneasoba.github.io/?q=estrangeiros&amp;estr=1">estrangeiros</a> <span class="n" id="n-estr"></span> · <a href="https://geneasoba.github.io/?q=outros%20estados&amp;uf=1">outros estados</a> <span class="n" id="n-uf"></span> · <a href="https://geneasoba.github.io/?q=africanos&amp;estr=1&amp;orig=africanos">africanos</a> <span class="n" id="n-afr"></span> · <a href="https://geneasoba.github.io/?q=escravos&amp;escr=1">escravos</a> <span class="n" id="n-esc"></span> · <a href="https://geneasoba.github.io/?q=indigenas&amp;ind=1">indígenas</a> <span class="n" id="n-ind"></span></div>
+  </form>
+
+  <div class="meio">
+    <div>
+      <div class="doacao">
+        <h3>Ajude a manter o geneaSOBA</h3>
+        <p>Projeto voluntário e sem fins lucrativos. Fotografar, transcrever e manter este acervo já custou muito, tudo pago do meu próprio bolso. Não faço nem cobro por pesquisas particulares. Se a busca ajudou você a encontrar um antepassado, contribua com qualquer valor.</p>
+        <p class="pix"><b>PIX (celular):</b> 18 98824-7773</p>
+      </div>
+    </div>
+    <div class="lado">
+      <p><b><a href="https://geneasoba.github.io/como-procurar.html">Como procurar</a></b>: a freguesia de cada época, certidões, sobrenomes e indígenas.</p>
+      <p>Foco na região hoje chamada <a href="https://pt.wikipedia.org/wiki/Alto_Sert%C3%A3o_Baiano" target="_blank">Alto Sertão Baiano</a>. A busca traz batismos, nascimentos, casamentos e óbitos; os originais estão com os detentores (paróquias e cartórios) e, até certo período, há cópias também no FamilySearch.</p>
+      <p><b>Achou algum erro?</b> Os registros manuscritos são lidos por voluntários e também pelo Claude, uma inteligência artificial, e podem ter erros. Se você viu um nome, data ou lugar errado, ou sabe algo a mais, mande um e-mail para <a href="mailto:fe.cleber.geneasoba@gmail.com">fe.cleber.geneasoba@gmail.com</a> contando o que viu.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyDqysudBUAXbUCWvE808bdyHeu8DumydIjYgkS8ENqT3DBKxeCYkLb30SUTsxfFZkg/exec";
+  // contagem dos registros que mencionam estrangeiros, africanos, escravos e indígenas (o servidor guarda por 6 h)
+  fetch(API + "?acao=estrangeiros_n", { credentials: "omit" }).then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.n) document.getElementById("n-estr").textContent = j.n; if (j && j.uf) document.getElementById("n-uf").textContent = j.uf; if (j && j.ind) document.getElementById("n-ind").textContent = j.ind; if (j && j.afr) document.getElementById("n-afr").textContent = j.afr; if (j && j.esc) document.getElementById("n-esc").textContent = j.esc; }).catch(function () {});
+  document.getElementById("form-busca").addEventListener("submit", function (ev) {
+    var q = document.getElementById("termo").value.trim();
+    if (!q) { ev.preventDefault(); alert("Digite um termo para pesquisa."); }
+  });
+})();
+</script>
+</body>
+</html>
