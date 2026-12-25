@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geneaSOBA</title>
+<!-- geneaSOBA: página pública da busca (chat SITE GENEASOBA, 2026-12-21).
+     Sem busca no endereço: mostra a página limpa (a mesma do Google Sites).
+     Com busca (?q=, ?pagina=): pega o HTML no Apps Script (?fmt=json). O fetch não manda os cookies do Google,
+     por isso a busca abre mesmo com várias contas Google logadas no navegador. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Lato', sans-serif; color: #222; line-height: 1.4; background: #fff; }
+  a { color: #006b78; }
+  .espera { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .roda { width: 34px; height: 34px; border: 4px solid #e0e0e0; border-top-color: #1a73e8; border-radius: 50%; animation: gira .9s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .espera button { font: inherit; padding: 8px 18px; border: 0; border-radius: 999px; background: #1a73e8; color: #fff; cursor: pointer; }
+
+  /* página limpa (igual à do Google Sites) */
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .titulo { font-size: 22px; margin: 0 0 18px; color: #333; font-weight: 400; }
+  .pesquisa { display: flex; gap: 8px; }
+  #termo { flex: 1; min-width: 0; height: 46px; padding: 0 18px; border: 1px solid #dadce0; border-radius: 999px; font-size: 17px; outline: none; box-shadow: 0 2px 8px rgba(0,0,0,0.35); font-family: inherit; }
+  .botao-buscar { height: 46px; padding: 0 28px; background: #1a73e8; color: #fff; border: none; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 17px; font-family: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+  .atalhos { margin: 6px 0 0 18px; color: #5f6368; font-size: 15px; }
+  .atalhos a { font-weight: 700; }
+  .atalhos .n { color: #9aa0a6; }
+  .meio { display: flex; gap: 22px; margin-top: 14px; align-items: flex-start; }
+  .meio > div { flex: 1; }
+  .doacao { background: #fff4e5; border-left: 4px solid #e8710a; border-radius: 8px; padding: 11px 14px; }
+  .doacao h3 { margin: 0 0 3px; font-size: 17px; color: #b35300; }
+  .doacao p { margin: 0; font-size: 15px; }
+  .pix { margin-top: 6px !important; }
+  .lado p { margin: 0 0 9px; font-size: 14px; }
+  @media (max-width: 560px) {
+    .wrap { padding: 16px 12px; }
+    .titulo { font-size: 19px; margin-bottom: 12px; }
+    #termo, .botao-buscar { height: 42px; font-size: 16px; }
+    .botao-buscar { padding: 0 16px; }
+    .atalhos { margin-left: 10px; font-size: 14px; }
+    .meio { flex-direction: column; gap: 12px; }
+  }
+  .intro h2 { font-size: 17px; margin: 16px 0 4px; }
+  .intro p { margin: 0 0 6px; font-size: 15px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .botoes a { padding: 11px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid #1a73e8; color: #1a73e8; }
+  .botoes a.cheio { background: #1a73e8; color: #fff; }
+</style>
+</head>
+<body>
+<div class="espera" id="espera" style="display:none"><div class="roda"></div><div>Carregando a busca…</div></div>
+
+<div class="wrap" id="limpa" style="display:none">
+  <h1 class="titulo">&#128220;&#129516; geneaSOBA</h1>
+<div class="intro">
+<div class="botoes"><a class="cheio" href="https://geneasoba.github.io/busca.html">Ir para a busca</a><a href="https://geneasoba.github.io/como-procurar.html">Freguesias, certidões e sobrenomes</a></div>
+<h2>O que é o geneaSOBA</h2>
+<p>Os registros antigos do sudoeste da Bahia estão em livros manuscritos, espalhados por paróquias, cúrias e cartórios, sem busca por nome. O geneaSOBA lê esses livros, registro por registro, e põe os dados numa busca gratuita. Já são mais de 70 mil batismos, casamentos e óbitos, e o trabalho continua.</p>
+<p>A leitura é feita por voluntários e por inteligência artificial (Claude), e pode ter erros. A busca mostra o caminho; quem prova é a certidão.</p>
+<h2>Por que comecei</h2>
+<p>Comecei o geneaSOBA procurando o batismo da minha avó Leonora, de abençoada memória. Ainda não o encontrei. No caminho, os livros foram sendo lidos, um por um, e o que já foi lido está aqui, de graça, para quem também procura os seus. Cleber</p>
+<h2>Antes de procurar</h2>
+<p>Tenha nome completo, data aproximada e lugar. Só o nome não basta: há muitos homônimos.</p>
+<p>Comece por você e vá para trás, uma geração por vez. A certidão de casamento ou de óbito costuma dar os pais e o lugar.</p>
+<h2>Paróquia e cartório são diferentes</h2>
+<p>A paróquia guarda os batismos, casamentos e óbitos da igreja. O cartório faz o registro civil, que começa em 1889; desde 1877, alguns escrivães de notas já faziam registros, que geralmente estão no Arquivo Público da Bahia. Antes disso, procure na igreja. De 1889 em diante, procure nos dois.</p>
+<h2>DNA não substitui documento</h2>
+<p>Abaixo de uns 150 cM no GEDmatch, o antepassado em comum costuma ser um trisavô ou alguém mais antigo. As famílias da região casaram muito entre si, o que aumenta o número e engana. Saber que há parentesco não diz quem é o antepassado: é preciso a árvore dos dois lados, com nomes, datas e lugares.</p>
+<h2>Cristãos-novos e o passaporte português</h2>
+<p>Sobrenome não prova origem judaica. Oliveira, Pereira ou Carvalho eram usados por todo tipo de família, e listas de "sobrenomes judeus" não são prova. Em 1773, a lei acabou com a distinção entre cristãos-novos e velhos: não espere essa informação nos livros do século XIX.</p>
+<p><a href="https://sites.google.com/view/geneasoba/minha-opini%C3%A3o">Minha opinião sobre passaportes e os autointitulados "sefarditas" no Brasil</a></p>
+<h2>FamilySearch: ajuda, mas confira</h2>
+<p><b>Índice:</b> usa uma inteligência artificial que ainda lê mal a letra antiga. Um nome que não aparece, ou aparece errado, pode estar no livro.</p>
+<p><b>Imagens:</b> muitos livros foram microfilmados nos anos 80, com contratos que não previam a internet. Por isso, parte das imagens não abre em casa.</p>
+<p><b>Árvores e perfis:</b> são feitos pelas famílias e têm muitos erros e versões diferentes. A árvore única, de 2012, herdou arquivos antigos, enviados em boa parte por membros da igreja mórmon, muitas vezes de memória e sem fontes. Use como pista, nunca como prova.</p>
+</div>
+  <div class="meio">
+    <div>
+      <div class="doacao">
+        <h3>Ajude a manter o geneaSOBA</h3>
+        <p>Projeto voluntário e sem fins lucrativos. Fotografar, transcrever e manter este acervo já custou muito, tudo pago do meu próprio bolso. Não faço nem cobro por pesquisas particulares. Se a busca ajudou você a encontrar um antepassado, contribua com qualquer valor.</p>
+        <p class="pix"><b>PIX (celular):</b> 18 98824-7773</p>
+      </div>
+    </div>
+    <div class="lado">
+      <p>Foco na região hoje chamada <a href="https://pt.wikipedia.org/wiki/Alto_Sert%C3%A3o_Baiano" target="_blank">Alto Sertão Baiano</a>. A busca traz batismos, nascimentos, casamentos e óbitos; os originais estão com os detentores (paróquias e cartórios) e, até certo período, há cópias também no FamilySearch.</p>
+      <p><b>Achou algum erro?</b> Os registros manuscritos são lidos por voluntários e também pelo Claude, uma inteligência artificial, e podem ter erros. Se você viu um nome, data ou lugar errado, ou sabe algo a mais, mande um e-mail para <a href="mailto:fe.cleber.geneasoba@gmail.com">fe.cleber.geneasoba@gmail.com</a> contando o que viu.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyDqysudBUAXbUCWvE808bdyHeu8DumydIjYgkS8ENqT3DBKxeCYkLb30SUTsxfFZkg/exec";
+  var FRONT = location.origin + location.pathname;
+  var p = new URLSearchParams(location.search);
+
+  // Sem busca e sem página pedida: página limpa
+  if (!p.get("q") && !p.get("pagina")) {
+    document.getElementById("limpa").style.display = "block";
+    return;
+  }
+
+  document.getElementById("espera").style.display = "flex";
+
+  // As páginas chamam google.script.run.registrarEstatisticaCliente; aqui vira um POST para o Apps Script.
+  window.google = { script: { run: { registrarEstatisticaCliente: function (tipo, d) {
+    try {
+      fetch(API, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ acao: "estat", tipo: tipo, d: d }) });
+    } catch (e) {}
+  } } } };
+
+  function erro() {
+    document.getElementById("espera").innerHTML =
+      "<div>A busca demorou para responder.</div><button onclick='location.reload()'>Tentar de novo</button>";
+  }
+
+  p.set("fmt", "json");
+  p.set("front", FRONT);
+  fetch(API + "?" + p.toString(), { credentials: "omit" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || !j.html) return erro();
+      document.open();
+      document.write(j.html);
+      document.close();
+      if (j.titulo) document.title = j.titulo;
+    })
+    .catch(erro);
+})();
+</script>
+</body>
+</html>
